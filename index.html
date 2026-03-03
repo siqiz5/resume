@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>张思琦 · 简历</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Serif+SC:wght@300;400;500;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+/* ── THEME VARIABLES ── */
+[data-theme="light"] {
+  --ink: #1a1714;
+  --ink-light: #4a4540;
+  --ink-faint: #9a948e;
+  --paper: #f5f2ed;
+  --paper-warm: #ede8e0;
+  --paper-card: #ffffff;
+  --accent: #8b4a2a;
+  --accent-light: #c4855a;
+  --gold: #b8935a;
+  --line: rgba(26,23,20,0.12);
+  --shadow: rgba(26,23,20,0.08);
+  --dark-strip: #1a1714;
+  --dark-strip-text: #f5f2ed;
+}
+[data-theme="dark"] {
+  --ink: #e8e3dc;
+  --ink-light: #b0a89e;
+  --ink-faint: #6b6560;
+  --paper: #16130f;
+  --paper-warm: #1e1a15;
+  --paper-card: #221e18;
+  --accent: #d4845a;
+  --accent-light: #e8a882;
+  --gold: #d4a86a;
+  --line: rgba(232,227,220,0.1);
+  --shadow: rgba(0,0,0,0.3);
+  --dark-strip: #0e0c09;
+  --dark-strip-text: #e8e3dc;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 300;
+  line-height: 1.8;
+  overflow-x: hidden;
+  transition: background 0.4s, color 0.4s;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 1000; opacity: 0.4;
+}
+
+/* ── TOP BAR ── */
+.top-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  display: flex; justify-content: flex-end; align-items: center;
+  padding: 1.2rem 2.5rem; gap: 1rem;
+  background: transparent;
+  transition: background 0.3s, backdrop-filter 0.3s;
+}
+.top-bar.scrolled {
+  background: rgba(var(--paper-rgb, 245,242,237), 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+[data-theme="dark"] .top-bar.scrolled {
+  background: rgba(22,19,15,0.85);
+}
+
+.theme-btn {
+  width: 44px; height: 24px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.3s;
+  outline: none;
+}
+.theme-btn::after {
+  content: '';
+  position: absolute;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  top: 2px; left: 2px;
+  transition: transform 0.3s;
+}
+[data-theme="dark"] .theme-btn::after { transform: translateX(20px); }
+
+.theme-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+}
+
+/* ── PROGRESS ── */
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 2px;
+  background: linear-gradient(to right, var(--accent), var(--gold));
+  z-index: 600; transition: width 0.1s;
+}
+
+/* ── SIDE NAV ── */
+.side-nav {
+  position: fixed; left: 2.5rem; top: 50%;
+  transform: translateY(-50%); z-index: 100;
+  display: flex; flex-direction: column; gap: 1.2rem;
+}
+.nav-dot {
+  display: flex; align-items: center; gap: 0.8rem;
+  cursor: pointer; text-decoration: none;
+  color: var(--ink-faint); transition: color 0.3s;
+}
+.nav-dot:hover, .nav-dot.active { color: var(--accent); }
+.nav-dot::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor; transition: transform 0.3s; flex-shrink: 0;
+}
+.nav-dot.active::before { transform: scale(1.8); }
+.nav-label {
+  font-family: 'DM Mono', monospace; font-size: 0.65rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  opacity: 0; transform: translateX(-8px);
+  transition: all 0.3s; white-space: nowrap;
+}
+.nav-dot:hover .nav-label, .nav-dot.active .nav-label {
+  opacity: 1; transform: translateX(0);
+}
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh; display: grid;
+  grid-template-columns: 1fr 1fr; position: relative; overflow: hidden;
+}
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 7rem 5rem 6rem 9rem; position: relative;
+}
+.hero-left::after {
+  content: ''; position: absolute; right: 0; top: 10%; bottom: 10%;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--line) 30%, var(--line) 70%, transparent);
+}
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace; font-size: 0.7rem;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent);
+  margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+}
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(4rem, 6vw, 7rem); line-height: 1;
+  letter-spacing: -0.02em; color: var(--ink);
+  margin-bottom: 0.5rem; opacity: 0; animation: fadeUp 0.8s 0.35s forwards;
+}
+.hero-name-en {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: clamp(1.2rem, 2vw, 1.8rem); color: var(--ink-faint);
+  margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+}
+.hero-tagline {
+  font-size: 0.95rem; color: var(--ink-light); line-height: 2.1;
+  max-width: 380px; padding-left: 1.2rem;
+  border-left: 2px solid var(--accent-light);
+  opacity: 0; animation: fadeUp 0.8s 0.65s forwards;
+}
+.hero-contact {
+  margin-top: 3rem; display: flex; flex-direction: column; gap: 0.5rem;
+  opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+}
+.contact-item {
+  display: flex; align-items: center; gap: 0.8rem;
+  font-family: 'DM Mono', monospace; font-size: 0.78rem;
+  color: var(--ink-light); letter-spacing: 0.05em;
+}
+.contact-icon { width: 1.2rem; text-align: center; color: var(--accent); }
+
+.hero-right {
+  display: flex; flex-direction: column; justify-content: center;
+  align-items: center; padding: 7rem 5rem;
+  background: var(--paper-warm); transition: background 0.4s;
+}
+.hero-photo-wrap {
+  position: relative; opacity: 0; animation: fadeIn 1s 0.6s forwards;
+}
+.hero-photo {
+  width: 240px; height: 300px; object-fit: cover; object-position: center top;
+  display: block; filter: sepia(8%) contrast(1.02);
+}
+.photo-frame { position: absolute; inset: -12px; border: 1px solid var(--gold); pointer-events: none; }
+.photo-corner {
+  position: absolute; width: 20px; height: 20px;
+  border-color: var(--accent); border-style: solid;
+}
+.photo-corner.tl { top:-18px; left:-18px; border-width:2px 0 0 2px; }
+.photo-corner.tr { top:-18px; right:-18px; border-width:2px 2px 0 0; }
+.photo-corner.bl { bottom:-18px; left:-18px; border-width:0 0 2px 2px; }
+.photo-corner.br { bottom:-18px; right:-18px; border-width:0 2px 2px 0; }
+
+.hero-stats {
+  margin-top: 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;
+  width: 100%; max-width: 300px; opacity: 0; animation: fadeUp 0.8s 1s forwards;
+}
+.stat {
+  text-align: center; padding: 1.2rem;
+  background: var(--paper-card); border: 1px solid var(--line);
+  transition: background 0.4s, border-color 0.3s;
+}
+.stat:hover { border-color: var(--accent-light); }
+.stat-num { font-family:'Playfair Display',serif; font-size:2rem; color:var(--accent); line-height:1; display:block; }
+.stat-label { font-family:'DM Mono',monospace; font-size:0.6rem; letter-spacing:0.1em; color:var(--ink-faint); text-transform:uppercase; margin-top:0.4rem; display:block; }
+
+/* ── SECTIONS ── */
+section { padding: 7rem 9rem; position: relative; overflow: hidden; }
+section:nth-child(even) { background: var(--paper-warm); transition: background 0.4s; }
+
+.section-header {
+  display: flex; align-items: baseline; gap: 2rem; margin-bottom: 4rem;
+}
+.section-num { font-family:'DM Mono',monospace; font-size:0.7rem; color:var(--accent); letter-spacing:0.15em; }
+.section-title { font-family:'Playfair Display',serif; font-size:2.4rem; font-weight:400; color:var(--ink); }
+.section-line { flex:1; height:1px; background:var(--line); margin-bottom:0.3rem; }
+
+/* ── ABOUT ── */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+.about-text { font-size: 0.95rem; color: var(--ink-light); line-height: 2.1; }
+.about-text p { margin-bottom: 1.4rem; }
+.about-text p:last-child { margin-bottom: 0; }
+.about-quote {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 1.3rem; color: var(--ink); line-height: 1.8;
+  padding: 2rem 2rem 2rem 2.5rem;
+  border-left: 3px solid var(--accent);
+  background: var(--paper-card); margin-bottom: 2rem;
+  transition: background 0.4s;
+}
+.about-values { display: flex; flex-direction: column; gap: 1rem; }
+.value-item {
+  display: flex; align-items: flex-start; gap: 1rem; padding: 1.2rem;
+  border: 1px solid var(--line); background: var(--paper-card);
+  transition: all 0.3s;
+}
+.value-item:hover { border-color: var(--accent-light); transform: translateX(4px); }
+.value-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+.value-content {}
+.value-title { font-weight: 500; font-size: 0.9rem; color: var(--ink); margin-bottom: 0.2rem; }
+.value-desc { font-size: 0.8rem; color: var(--ink-faint); line-height: 1.7; }
+
+/* ── DATA VIZ ── */
+.viz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+.viz-card {
+  background: var(--paper-card); border: 1px solid var(--line);
+  padding: 2rem; transition: all 0.3s;
+}
+.viz-card:hover { border-color: var(--accent-light); box-shadow: 0 8px 32px var(--shadow); }
+.viz-title {
+  font-family: 'DM Mono', monospace; font-size: 0.68rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-faint); margin-bottom: 1.5rem;
+}
+.viz-card canvas { width: 100% !important; }
+
+/* Bar chart rows */
+.bar-rows { display: flex; flex-direction: column; gap: 1.2rem; }
+.bar-row {}
+.bar-meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.4rem; }
+.bar-label { font-size: 0.8rem; color: var(--ink-light); }
+.bar-val { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--accent); font-weight: 400; }
+.bar-track { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.bar-fill {
+  height: 100%; border-radius: 3px;
+  background: linear-gradient(to right, var(--accent), var(--gold));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.bar-fill.animated { transform: scaleX(1); }
+
+/* Timeline viz */
+.timeline-viz { display: flex; flex-direction: column; gap: 0; position: relative; }
+.timeline-viz::before {
+  content: ''; position: absolute; left: 70px; top: 0; bottom: 0;
+  width: 1px; background: var(--line);
+}
+.tl-item { display: grid; grid-template-columns: 70px 1fr; gap: 1.2rem; padding: 0.8rem 0; align-items: center; }
+.tl-year { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--ink-faint); text-align: right; letter-spacing: 0.08em; }
+.tl-content { padding-left: 1.2rem; position: relative; }
+.tl-content::before {
+  content: ''; position: absolute; left: -0.4rem; top: 50%;
+  transform: translateY(-50%); width: 8px; height: 8px;
+  border-radius: 50%; background: var(--paper-card);
+  border: 2px solid var(--accent);
+}
+.tl-text { font-size: 0.82rem; color: var(--ink-light); line-height: 1.6; }
+.tl-badge {
+  display: inline-block; padding: 0.1rem 0.5rem;
+  background: var(--accent); color: white;
+  font-family: 'DM Mono', monospace; font-size: 0.58rem;
+  letter-spacing: 0.08em; margin-left: 0.5rem; vertical-align: middle;
+}
+
+/* ── PROJECTS ── */
+.projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.project-card {
+  background: var(--paper-card); border: 1px solid var(--line);
+  cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden;
+}
+.project-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px var(--shadow); border-color: var(--accent-light); }
+.project-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(to right, var(--accent), var(--gold));
+}
+.proj-header { padding: 1.8rem 1.8rem 1rem; }
+.proj-year { font-family: 'DM Mono', monospace; font-size: 0.62rem; color: var(--ink-faint); letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+.proj-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--ink); line-height: 1.4; margin-bottom: 0.5rem; }
+.proj-tag {
+  display: inline-block; padding: 0.15rem 0.6rem;
+  border: 1px solid var(--accent-light); color: var(--accent);
+  font-family: 'DM Mono', monospace; font-size: 0.58rem;
+  letter-spacing: 0.06em; margin-right: 0.3rem;
+}
+.proj-body { padding: 0 1.8rem 1.8rem; }
+.proj-desc { font-size: 0.8rem; color: var(--ink-light); line-height: 1.9; margin-bottom: 1rem; }
+.proj-metrics { display: flex; flex-direction: column; gap: 0.5rem; }
+.proj-metric {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 0.78rem; color: var(--ink-light);
+}
+.proj-metric::before { content: '↗'; color: var(--accent); font-size: 0.7rem; flex-shrink: 0; }
+.proj-metric strong { color: var(--ink); font-weight: 500; }
+
+/* ── EDUCATION ── */
+.edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.edu-card {
+  position: relative; padding: 2.5rem;
+  border: 1px solid var(--line); background: var(--paper-card);
+  transition: all 0.3s;
+}
+.edu-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px var(--shadow); }
+.edu-card::before {
+  content: ''; position: absolute; top:0; left:0; right:0; height:3px;
+  background: linear-gradient(to right, var(--accent), var(--gold));
+}
+.edu-period { font-family:'DM Mono',monospace; font-size:0.7rem; color:var(--ink-faint); letter-spacing:0.1em; margin-bottom:0.8rem; }
+.edu-school { font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--ink); margin-bottom:0.3rem; }
+.edu-degree { font-size:0.85rem; color:var(--accent); font-weight:400; margin-bottom:1.2rem; }
+.edu-detail { font-size:0.82rem; color:var(--ink-light); line-height:1.9; }
+.edu-tag { display:inline-block; padding:0.2rem 0.7rem; background:var(--paper-warm); border:1px solid var(--line); font-family:'DM Mono',monospace; font-size:0.65rem; color:var(--ink-light); letter-spacing:0.08em; margin-top:0.4rem; margin-right:0.3rem; transition: background 0.4s; }
+
+/* ── EXPERIENCE ── */
+.work-intro {
+  display: grid; grid-template-columns: auto 1fr;
+  gap: 0 3rem; margin-bottom: 4rem; padding: 2.5rem;
+  background: var(--dark-strip); color: var(--dark-strip-text);
+  position: relative; overflow: hidden; transition: background 0.4s;
+}
+.work-intro::after {
+  content: '字节'; position: absolute; right: -0.5rem; top: 50%;
+  transform: translateY(-50%); font-family: 'Playfair Display', serif;
+  font-size: 10rem; color: white; opacity: 0.04; line-height: 1; pointer-events: none;
+}
+.work-company { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--dark-strip-text); align-self:center; white-space:nowrap; }
+.work-meta { align-self: center; }
+.work-period-main { font-family:'DM Mono',monospace; font-size:0.75rem; color:var(--gold); letter-spacing:0.12em; margin-bottom:0.8rem; }
+.career-path { display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.8rem; }
+.path-step { font-size:0.78rem; color:rgba(232,227,220,0.6); white-space:nowrap; }
+.path-arrow { color:var(--gold); font-size:0.7rem; }
+.path-step.current { color:var(--dark-strip-text); font-weight:500; }
+.perf-row { display:flex; gap:1.5rem; flex-wrap:wrap; }
+.perf-item { display:flex; align-items:baseline; gap:0.4rem; }
+.perf-year { font-family:'DM Mono',monospace; font-size:0.65rem; color:rgba(232,227,220,0.45); letter-spacing:0.1em; }
+.perf-grade { font-family:'DM Mono',monospace; font-size:0.8rem; color:var(--gold); }
+.perf-grade.outstanding { color:#e8c97a; font-weight:500; }
+
+.role-block { margin-bottom:3.5rem; display:grid; grid-template-columns:200px 1fr; gap:0 3rem; position:relative; }
+.role-block::before { content:''; position:absolute; left:200px; top:0; bottom:-3.5rem; width:1px; background:var(--line); }
+.role-block:last-child::before { display:none; }
+.role-side { padding-top:0.2rem; text-align:right; }
+.role-period { font-family:'DM Mono',monospace; font-size:0.68rem; color:var(--ink-faint); letter-spacing:0.08em; line-height:1.6; display:block; margin-bottom:0.5rem; }
+.role-tag { display:inline-block; padding:0.15rem 0.6rem; background:var(--accent); color:white; font-family:'DM Mono',monospace; font-size:0.6rem; letter-spacing:0.08em; text-transform:uppercase; }
+.role-main { padding-left:2.5rem; }
+.role-title { font-family:'Playfair Display',serif; font-size:1.25rem; color:var(--ink); margin-bottom:1.2rem; padding-bottom:0.8rem; border-bottom:1px solid var(--line); }
+.bullet-list { list-style:none; display:flex; flex-direction:column; gap:0.9rem; }
+.bullet-list li { display:grid; grid-template-columns:auto 1fr; gap:0.8rem; font-size:0.85rem; color:var(--ink-light); line-height:1.85; }
+.bullet-list li::before { content:'–'; color:var(--accent-light); margin-top:0.05rem; }
+.bullet-list strong { color:var(--ink); font-weight:600; }
+.highlight { color:var(--accent); font-weight:500; }
+
+/* ── SKILLS ── */
+.skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+.skill-card { padding:2rem; border:1px solid var(--line); background:var(--paper-card); transition:all 0.3s; }
+.skill-card:hover { border-color:var(--accent-light); transform:translateY(-3px); box-shadow:0 8px 24px var(--shadow); }
+.skill-icon { font-size:1.5rem; margin-bottom:1rem; display:block; }
+.skill-name { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--ink); margin-bottom:0.8rem; }
+.skill-detail { font-size:0.8rem; color:var(--ink-light); line-height:1.9; }
+.skill-tags { display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:1rem; }
+.skill-tag { padding:0.15rem 0.6rem; border:1px solid var(--line); font-family:'DM Mono',monospace; font-size:0.62rem; color:var(--ink-faint); letter-spacing:0.06em; background:var(--paper); transition:background 0.4s; }
+
+/* ── NUMBERS STRIP ── */
+.numbers-strip {
+  background: var(--dark-strip); padding:5rem 9rem;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:2rem;
+  text-align:center; transition:background 0.4s;
+}
+.num-val { font-family:'Playfair Display',serif; font-size:3rem; color:var(--gold); line-height:1; display:block; margin-bottom:0.5rem; }
+.num-label { font-family:'DM Mono',monospace; font-size:0.65rem; color:rgba(232,227,220,0.5); letter-spacing:0.12em; text-transform:uppercase; line-height:1.6; }
+
+/* ── FOOTER ── */
+footer { padding:3rem 9rem; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; }
+.footer-name { font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--ink); }
+.footer-note { font-family:'DM Mono',monospace; font-size:0.65rem; color:var(--ink-faint); letter-spacing:0.1em; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+.reveal { opacity:0; transform:translateY(30px); transition:opacity 0.7s ease,transform 0.7s ease; }
+.reveal.visible { opacity:1; transform:none; }
+.reveal-stagger > * { opacity:0; transform:translateY(24px); transition:opacity 0.6s ease,transform 0.6s ease; }
+.reveal-stagger.visible > *:nth-child(1){opacity:1;transform:none;transition-delay:0s}
+.reveal-stagger.visible > *:nth-child(2){opacity:1;transform:none;transition-delay:0.1s}
+.reveal-stagger.visible > *:nth-child(3){opacity:1;transform:none;transition-delay:0.2s}
+.reveal-stagger.visible > *:nth-child(4){opacity:1;transform:none;transition-delay:0.3s}
+.reveal-stagger.visible > *:nth-child(5){opacity:1;transform:none;transition-delay:0.4s}
+.reveal-stagger.visible > *:nth-child(6){opacity:1;transform:none;transition-delay:0.5s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .side-nav{display:none}
+  #hero{grid-template-columns:1fr}
+  .hero-left{padding:5rem 2rem 2rem}
+  .hero-right{padding:2rem}
+  section{padding:4rem 2rem}
+  .edu-grid,.skills-grid,.projects-grid,.viz-grid,.about-grid{grid-template-columns:1fr}
+  .role-block{grid-template-columns:1fr}
+  .role-block::before{display:none}
+  .role-side{text-align:left;margin-bottom:0.5rem}
+  .role-main{padding-left:0}
+  .numbers-strip{grid-template-columns:1fr 1fr;padding:3rem 2rem}
+  .work-intro{grid-template-columns:1fr;gap:1rem}
+  footer{flex-direction:column;gap:1rem;padding:2rem}
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<!-- TOP BAR -->
+<div class="top-bar" id="topBar">
+  <span class="theme-label" id="themeLabel">浅色</span>
+  <button class="theme-btn" id="themeBtn" aria-label="切换主题"></button>
+</div>
+
+<!-- SIDE NAV -->
+<nav class="side-nav" id="sideNav">
+  <a class="nav-dot active" href="#hero"><span class="nav-label">首页</span></a>
+  <a class="nav-dot" href="#about"><span class="nav-label">关于我</span></a>
+  <a class="nav-dot" href="#insights"><span class="nav-label">数据</span></a>
+  <a class="nav-dot" href="#projects"><span class="nav-label">项目</span></a>
+  <a class="nav-dot" href="#experience"><span class="nav-label">经历</span></a>
+  <a class="nav-dot" href="#education"><span class="nav-label">教育</span></a>
+  <a class="nav-dot" href="#skills"><span class="nav-label">技能</span></a>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero" style="padding:0;min-height:100vh;">
+  <div class="hero-left">
+    <div class="hero-eyebrow">运营策略 · 电商 · 达人生态</div>
+    <h1 class="hero-name">张思琦</h1>
+    <p class="hero-name-en">Siqi Zhang</p>
+    <p class="hero-tagline">
+      5年字节跳动抖音电商经验<br>
+      专注达人运营体系搭建与策略设计<br>
+      从商家运营到内容生态全链路
+    </p>
+    <div class="hero-contact">
+      <div class="contact-item"><span class="contact-icon">✆</span>13212937950</div>
+      <div class="contact-item"><span class="contact-icon">✉</span>siqizhang520@gmail.com</div>
+      <div class="contact-item"><span class="contact-icon">◎</span>27岁 · 女 · 满族</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-photo-wrap">
+      <img class="hero-photo" src="简历照片.png" alt="张思琦" onerror="this.style.display='none'">
+      <div class="photo-frame"></div>
+      <div class="photo-corner tl"></div><div class="photo-corner tr"></div>
+      <div class="photo-corner bl"></div><div class="photo-corner br"></div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">5+</span><span class="stat-label">年字节经验</span></div>
+      <div class="stat"><span class="stat-num">35亿</span><span class="stat-label">管理类目GMV</span></div>
+      <div class="stat"><span class="stat-num">2×</span><span class="stat-label">职级晋升</span></div>
+      <div class="stat"><span class="stat-num">E</span><span class="stat-label">2023年度绩效</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-num">00</span>
+    <h2 class="section-title">关于我</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="reveal">
+      <div class="about-quote">
+        「我相信好的运营不是填满每一个指标，而是找到系统里真正有杠杆的那个点。」
+      </div>
+      <div class="about-text">
+        <p>我叫张思琦，在字节跳动抖音电商工作了5年。从货品策略实习生一路做到达人运营与策略统筹，经历了平台从初创到成熟的完整周期。</p>
+        <p>我在墨尔本大学读会计与金融，后在悉尼大学攻读商业分析硕士，这让我从一开始就习惯用数据说话——但更重要的是，我逐渐学会了在数字背后找到人的逻辑：达人为什么愿意播，商家为什么愿意留，用户为什么会买单。</p>
+        <p>5年间，我从零搭建过多个运营体系，做过珠宝潮奢的商家社群、亲子行业的大促活动、海外达人的合规链路，也主导过从0到1的项目落地。每一次跨赛道的切换，都让我对「规模化运营」有了更深的理解。</p>
+      </div>
+    </div>
+    <div class="about-values reveal-stagger">
+      <div class="value-item">
+        <span class="value-icon">⚙</span>
+        <div class="value-content">
+          <div class="value-title">体系思维</div>
+          <div class="value-desc">不满足于解决单点问题，习惯从监控→诊断→预警→复盘搭建全链路运营体系，让业务跑在轨道上</div>
+        </div>
+      </div>
+      <div class="value-item">
+        <span class="value-icon">◈</span>
+        <div class="value-content">
+          <div class="value-title">数据驱动</div>
+          <div class="value-desc">用Python/SQL做分析，习惯在数据里找信号，但更看重数据背后的业务假设是否成立</div>
+        </div>
+      </div>
+      <div class="value-item">
+        <span class="value-icon">↗</span>
+        <div class="value-content">
+          <div class="value-title">规模化思考</div>
+          <div class="value-desc">将达人运营从人工一对一升级为任务赛批量触达，将招商经验沉淀成SOP，善于把个人经验变成可复制的机制</div>
+        </div>
+      </div>
+      <div class="value-item">
+        <span class="value-icon">◎</span>
+        <div class="value-content">
+          <div class="value-title">跨界视角</div>
+          <div class="value-desc">金融+会计+商业分析的教育背景，叠加电商运营实战经验，能在业务与数字之间自如切换</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── KEY NUMBERS ── -->
+<div class="numbers-strip reveal-stagger">
+  <div class="num-item"><span class="num-val">4000万</span><span class="num-label">双11单日<br>GMV贡献</span></div>
+  <div class="num-item"><span class="num-val">+89%</span><span class="num-label">海外达人<br>GMV年同比</span></div>
+  <div class="num-item"><span class="num-val">4.32亿</span><span class="num-label">亲子行业<br>活动订单量</span></div>
+  <div class="num-item"><span class="num-val">400+</span><span class="num-label">社群覆盖<br>海外达人</span></div>
+</div>
+
+<!-- ── DATA INSIGHTS ── -->
+<section id="insights">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">核心成果</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="viz-grid">
+
+    <!-- GMV Growth Chart -->
+    <div class="viz-card reveal">
+      <div class="viz-title">大促目标达成率 · 历年对比</div>
+      <canvas id="chartGMV" height="220"></canvas>
+    </div>
+
+    <!-- Skills Radar -->
+    <div class="viz-card reveal">
+      <div class="viz-title">能力维度雷达图</div>
+      <canvas id="chartRadar" height="220"></canvas>
+    </div>
+
+    <!-- Bar Chart: Key Metrics -->
+    <div class="viz-card reveal">
+      <div class="viz-title">各阶段核心指标达成</div>
+      <div class="bar-rows">
+        <div class="bar-row">
+          <div class="bar-meta"><span class="bar-label">双11大促 GMV完成度</span><span class="bar-val">111%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="0.92"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span class="bar-label">海外达人 GMV年同比增长</span><span class="bar-val">+89%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="0.78"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span class="bar-label">亲子行业订单量同比增长</span><span class="bar-val">+56%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="0.65"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span class="bar-label">商家社群活跃率（全行业第一）</span><span class="bar-val">43%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="0.55"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span class="bar-label">任务赛目标完成度（12月）</span><span class="bar-val">142%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="1.0"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta"><span class="bar-label">投流ROI 提升幅度</span><span class="bar-val">4.5→6.8</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="0.60"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Career Timeline -->
+    <div class="viz-card reveal">
+      <div class="viz-title">成长时间线</div>
+      <div class="timeline-viz">
+        <div class="tl-item">
+          <span class="tl-year">2020.12</span>
+          <div class="tl-content"><div class="tl-text">加入字节跳动，货品/用户策略实习生</div></div>
+        </div>
+        <div class="tl-item">
+          <span class="tl-year">2021.04</span>
+          <div class="tl-content"><div class="tl-text">通过转正答辩，正式加入 <span class="tl-badge">转正</span></div></div>
+        </div>
+        <div class="tl-item">
+          <span class="tl-year">2022.03</span>
+          <div class="tl-content"><div class="tl-text">珠宝潮奢行业经营策略，构建商家社群体系</div></div>
+        </div>
+        <div class="tl-item">
+          <span class="tl-year">2023.03</span>
+          <div class="tl-content"><div class="tl-text">晋升 2-1 职级 <span class="tl-badge">晋升</span></div></div>
+        </div>
+        <div class="tl-item">
+          <span class="tl-year">2023.04</span>
+          <div class="tl-content"><div class="tl-text">亲子行业中台策略，独立搭建经营分析体系</div></div>
+        </div>
+        <div class="tl-item">
+          <span class="tl-year">2023.11</span>
+          <div class="tl-content"><div class="tl-text">达人运营&策略统筹，接手海外达人业务</div></div>
+        </div>
+        <div class="tl-item">
+          <span class="tl-year">2024.03</span>
+          <div class="tl-content"><div class="tl-text">晋升 2-2 职级，2023全年绩效E（超出预期）<span class="tl-badge">晋升</span></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">精选项目</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid reveal-stagger">
+
+    <div class="project-card">
+      <div class="proj-header">
+        <div class="proj-year">2024 · 双11大促</div>
+        <div class="proj-title">海外达人双11<br>战役全链路运营</div>
+        <span class="proj-tag">达人运营</span>
+        <span class="proj-tag">大促策略</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-desc">针对海外达人外籍出镜规则收严的背景，系统梳理合规流程并完成40+达人报备。通过进博会牵引、头部showcase打造等运营手段，实现年同比大幅增长。</div>
+        <div class="proj-metrics">
+          <div class="proj-metric">单日GMV贡献 <strong>4000万</strong>，目标达成 <strong>111%</strong></div>
+          <div class="proj-metric">年同比增长 <strong>+41%</strong></div>
+          <div class="proj-metric">头部达人GMV <strong>年同比+123%</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="proj-header">
+        <div class="proj-year">2023 · 亲子行业</div>
+        <div class="proj-title">从零搭建行业<br>经营分析体系</div>
+        <span class="proj-tag">经营策略</span>
+        <span class="proj-tag">体系搭建</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-desc">独立从0到1建立商家分型→目标拆解→策略制定→看板监控完整框架，创新「大促+类目心智」活动玩法，通过预算模型持续优化投流效率。</div>
+        <div class="proj-metrics">
+          <div class="proj-metric">行业订单量同比 <strong>+56%</strong>（5-8月）</div>
+          <div class="proj-metric">活动订单量达 <strong>4.32亿</strong></div>
+          <div class="proj-metric">投流ROI <strong>4.5 → 6.8</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="proj-header">
+        <div class="proj-year">2025 · 行家计划</div>
+        <div class="proj-title">内容生态<br>行家计划 0→1</div>
+        <span class="proj-tag">内容生态</span>
+        <span class="proj-tag">项目管理</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-desc">从零搭建项目框架、目标测算、运转机制和落地方案。锁定知识文化/体育/生活家居垂类，建立优质作者引入标准与培育路径，随业务变化持续调整项目方向。</div>
+        <div class="proj-metrics">
+          <div class="proj-metric">S3+作者数 <strong>+6.5%</strong></div>
+          <div class="proj-metric">优质视频VV <strong>+7.8%</strong></div>
+          <div class="proj-metric">引入优质作者 <strong>11人</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="proj-header">
+        <div class="proj-year">2022 · 珠宝行业</div>
+        <div class="proj-title">珠宝行业招养一体<br>商家社群体系</div>
+        <span class="proj-tag">商家运营</span>
+        <span class="proj-tag">社群体系</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-desc">设计「大场招商+社群留存+课程培训」三位一体商家成长体系。建立招商→入群→培训→复购全链路，形成行业标杆会员运营通案。</div>
+        <div class="proj-metrics">
+          <div class="proj-metric">社群活跃率 <strong>43%（全行业第一）</strong></div>
+          <div class="proj-metric">30日复购率 <strong>70%（全行业第一）</strong></div>
+          <div class="proj-metric">半年类目GMV <strong>35亿</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="proj-header">
+        <div class="proj-year">2023-2024 · 任务赛</div>
+        <div class="proj-title">达人批量运营<br>任务赛体系</div>
+        <span class="proj-tag">规模化运营</span>
+        <span class="proj-tag">策略设计</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-desc">设计「任务赛→人群分层→精细化牵引」递进策略，将达人运营从人工一对一升级为规模化批量触达。不断迭代任务赛圈选逻辑和激励设计，沉淀标准化方法论。</div>
+        <div class="proj-metrics">
+          <div class="proj-metric">累计下发短视频任务赛 <strong>20个</strong></div>
+          <div class="proj-metric">日均投稿AA增量 <strong>+8.6pt</strong></div>
+          <div class="proj-metric">任务赛完成度最高达 <strong>142%</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="proj-header">
+        <div class="proj-year">2021 · 货品策略</div>
+        <div class="proj-title">平台首个明星<br>电商直播专场</div>
+        <span class="proj-tag">货品策略</span>
+        <span class="proj-tag">达人撮合</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-desc">研究「新品类、新品牌、新货品」趋势，构建新品筛选逻辑，从站内在售新品中筛选优质新品。联动各横向团队，打造抖音电商首个明星全新专场。</div>
+        <div class="proj-metrics">
+          <div class="proj-metric">筛选优质新品 <strong>2000+</strong></div>
+          <div class="proj-metric">单场GMV <strong>2000万+</strong></div>
+          <div class="proj-metric">打造GMV破百万新品 <strong>4款</strong></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ── -->
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title">工作经历</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="work-intro reveal">
+    <div class="work-company">字节跳动<br>抖音电商</div>
+    <div class="work-meta">
+      <div class="work-period-main">2020.12 — 2026.01 &nbsp;·&nbsp; 5年+</div>
+      <div class="career-path">
+        <span class="path-step">策略运营实习生</span><span class="path-arrow">→</span>
+        <span class="path-step">珠宝/时尚行业运营</span><span class="path-arrow">→</span>
+        <span class="path-step">亲子行业中台策略</span><span class="path-arrow">→</span>
+        <span class="path-step current">达人运营/策略运营</span>
+      </div>
+      <div class="perf-row">
+        <div class="perf-item"><span class="perf-year">职级</span><span class="perf-grade">2-1 (2023.3) → 2-2 (2024.3)</span></div>
+        <div class="perf-item"><span class="perf-year">2022</span><span class="perf-grade">M+</span></div>
+        <div class="perf-item"><span class="perf-year">2023</span><span class="perf-grade outstanding">E · 超出预期</span></div>
+        <div class="perf-item"><span class="perf-year">2024</span><span class="perf-grade">M+</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="role-block reveal">
+    <div class="role-side">
+      <span class="role-period">2023.11<br>—<br>2026.01</span>
+      <span class="role-tag">最新</span>
+    </div>
+    <div class="role-main">
+      <h3 class="role-title">达人运营 & 策略运营</h3>
+      <ul class="bullet-list">
+        <li><span><strong>全局策略统筹：</strong>构建头达团队「赛道×层级」双维目标管理体系，主导3次分工逻辑迭代，建立赛道间流转机制；全年Q2-Q4 GMV完成度均达<span class="highlight">100%+</span>，产出26+个规划复盘文档</span></li>
+        <li><span><strong>海外达人运营：</strong>针对美护赛道特殊性，系统梳理外籍出镜/异地开播合规流程并标准化，打通MCN机构引入—培育—开播全链路；核心运营14人，<span class="highlight">GMV年同比+89%</span>；双11单日GMV <span class="highlight">4000万，目标达成111%</span></span></li>
+        <li><span><strong>批量运营提效：</strong>设计「任务赛→人群分层→精细化牵引」递进策略；短视频专项下发<span class="highlight">20个任务赛</span>，日均投稿AA增量+8.6pt；社群覆盖<span class="highlight">400+海外达人</span></span></li>
+        <li><span><strong>内容生态建设：</strong>从0到1搭建行家计划框架，S3+作者数<span class="highlight">+6.5%</span>、优质视频VV<span class="highlight">+7.8%</span>；完成8子赛道<span class="highlight">45个达人分层格子</span>，实现全链路闭环管理</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="role-block reveal">
+    <div class="role-side"><span class="role-period">2023.04<br>—<br>2023.11</span></div>
+    <div class="role-main">
+      <h3 class="role-title">亲子行业中台策略 / 随拍赛道达人运营</h3>
+      <ul class="bullet-list">
+        <li><span><strong>经营分析体系：</strong>独立从0到1建立商家分型→目标拆解→策略制定→看板监控完整框架；助力行业5-8月订单量<span class="highlight">同比+56%</span></span></li>
+        <li><span><strong>活动策略设计：</strong>创新「大促+类目心智」组合玩法，活动订单量达<span class="highlight">4.32亿</span>，投流ROI从<span class="highlight">4.5提升至6.8</span></span></li>
+        <li><span><strong>达人任务赛：</strong>目标完成度<span class="highlight">11月131%、12月142%</span>；年货节「24K金牌带货官」高价率仅<span class="highlight">4.86%</span>（目标10%）</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="role-block reveal">
+    <div class="role-side"><span class="role-period">2022.03<br>—<br>2023.04</span></div>
+    <div class="role-main">
+      <h3 class="role-title">珠宝潮奢行业经营策略 / 时尚饰品类目运营</h3>
+      <ul class="bullet-list">
+        <li><span><strong>招商与社群体系：</strong>「大场招商+社群留存+课程培训」三位一体；社群活跃率<span class="highlight">43%（全行业第一）</span>；半年类目GMV达<span class="highlight">35亿</span></span></li>
+        <li><span><strong>会员运营：</strong>30日复购率<span class="highlight">70%（全行业第一）</span>；T5+商运绑定率<span class="highlight">95%+（全行业第一）</span></span></li>
+        <li><span><strong>业绩达成：</strong>双月GMV完成度<span class="highlight">125%</span>，动销商家<span class="highlight">134%</span>，动销商品<span class="highlight">191%</span></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="role-block reveal">
+    <div class="role-side"><span class="role-period">2020.12<br>—<br>2022.03</span></div>
+    <div class="role-main">
+      <h3 class="role-title">策略运营实习生（2021.4转正）</h3>
+      <ul class="bullet-list">
+        <li><span><strong>货品策略：</strong>构建新品筛选逻辑，筛出<span class="highlight">2000+优质新品</span>；联动打造平台首个明星专场，单场GMV <span class="highlight">2000万+</span></span></li>
+        <li><span><strong>用户策略：</strong>搭建用户分层体系，以兴趣标签驱动精准人群触达，提升用户全生命周期价值</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── EDUCATION ── -->
+<section id="education">
+  <div class="section-header reveal">
+    <span class="section-num">04</span>
+    <h2 class="section-title">教育背景</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-grid reveal-stagger">
+    <div class="edu-card">
+      <div class="edu-period">2020.08 — 2021.12</div>
+      <div class="edu-school">悉尼大学</div>
+      <div class="edu-degree">商业分析与金融 · 硕士</div>
+      <div class="edu-detail">GPA 3.7/4.0 &nbsp;·&nbsp; Top 20%<br>主修：机器学习、时间序列分析、商业数据科学、金融建模</div>
+      <div style="margin-top:1rem;"><span class="edu-tag">Machine Learning</span><span class="edu-tag">Data Science</span><span class="edu-tag">Financial Modelling</span></div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-period">2017.07 — 2020.07</div>
+      <div class="edu-school">墨尔本大学</div>
+      <div class="edu-degree">金融与会计 · 本科</div>
+      <div class="edu-detail">本科 GPA 3.6/4.0 &nbsp;·&nbsp; Top 20%<br>预科 GPA 9.4/10 &nbsp;·&nbsp; 排名 5/252（专业前3%）<br>管理学 & 会计学 双专业第一</div>
+      <div style="margin-top:1rem;"><span class="edu-tag">Finance</span><span class="edu-tag">Accounting</span><span class="edu-tag">Top of Cohort</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-num">05</span>
+    <h2 class="section-title">专业技能</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid reveal-stagger">
+    <div class="skill-card">
+      <span class="skill-icon">⌗</span>
+      <div class="skill-name">数据分析</div>
+      <div class="skill-detail">熟练使用多种工具进行数据分析、看板搭建及A/B测试效果评估，具备从数据洞察到策略落地的完整能力</div>
+      <div class="skill-tags"><span class="skill-tag">Excel</span><span class="skill-tag">SQL</span><span class="skill-tag">Python</span><span class="skill-tag">R</span></div>
+    </div>
+    <div class="skill-card">
+      <span class="skill-icon">◈</span>
+      <div class="skill-name">专业资格</div>
+      <div class="skill-detail">持有国际认可的金融与会计专业资格证书，具备扎实的财务分析和投资分析理论基础</div>
+      <div class="skill-tags"><span class="skill-tag">ACCA · 9门</span><span class="skill-tag">CFA Level 1</span></div>
+    </div>
+    <div class="skill-card">
+      <span class="skill-icon">◎</span>
+      <div class="skill-name">主持 & 语言</div>
+      <div class="skill-detail">担任第14届中国投资年会·有限合伙人峰会主持人；主持字节跳动中国电商 All Hands 及 2024 年电商作者峰会</div>
+      <div class="skill-tags"><span class="skill-tag">普通话 · 母语</span><span class="skill-tag">英语 · 流利</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">张思琦 &nbsp;·&nbsp; Siqi Zhang</div>
+  <div class="footer-note">siqizhang520@gmail.com &nbsp;·&nbsp; 13212937950</div>
+</footer>
+
+<script>
+// ── THEME TOGGLE ──
+const html = document.documentElement;
+const themeBtn = document.getElementById('themeBtn');
+const themeLabel = document.getElementById('themeLabel');
+
+function setTheme(dark) {
+  html.setAttribute('data-theme', dark ? 'dark' : 'light');
+  themeLabel.textContent = dark ? '深色' : '浅色';
+  localStorage.setItem('theme', dark ? 'dark' : 'light');
+  updateCharts();
+}
+
+themeBtn.addEventListener('click', () => {
+  setTheme(html.getAttribute('data-theme') !== 'dark');
+});
+
+// Restore saved theme
+if (localStorage.getItem('theme') === 'dark') setTheme(true);
+
+// ── PROGRESS + TOPBAR ──
+const progress = document.getElementById('progress');
+const topBar = document.getElementById('topBar');
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  const total = document.body.scrollHeight - window.innerHeight;
+  progress.style.width = (scrolled / total * 100) + '%';
+  topBar.classList.toggle('scrolled', scrolled > 60);
+});
+
+// ── INTERSECTION OBSERVER ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => observer.observe(el));
+
+// Animate bars when visible
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.bar-fill').forEach((fill, i) => {
+        setTimeout(() => fill.classList.add('animated'), i * 120);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.viz-card').forEach(card => barObserver.observe(card));
+
+// ── NAV ──
+const navDots = document.querySelectorAll('.nav-dot');
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navDots.forEach(d => d.classList.remove('active'));
+      const active = document.querySelector(`.nav-dot[href="#${entry.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('section[id]').forEach(s => navObserver.observe(s));
+navDots.forEach(dot => {
+  dot.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(dot.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// ── CHARTS ──
+let chartGMV, chartRadar;
+
+function getThemeColors() {
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  return {
+    accent: isDark ? '#d4845a' : '#8b4a2a',
+    gold: isDark ? '#d4a86a' : '#b8935a',
+    ink: isDark ? '#e8e3dc' : '#1a1714',
+    inkFaint: isDark ? '#6b6560' : '#9a948e',
+    line: isDark ? 'rgba(232,227,220,0.12)' : 'rgba(26,23,20,0.1)',
+    paper: isDark ? '#221e18' : '#ffffff',
+  };
+}
+
+function buildCharts() {
+  const c = getThemeColors();
+
+  // ── Chart 1: Bar - 大促达成率 ──
+  const ctx1 = document.getElementById('chartGMV').getContext('2d');
+  chartGMV = new Chart(ctx1, {
+    type: 'bar',
+    data: {
+      labels: ['双11\n2024', '618\n2024 Q2', '年货节\n2024', '亲子大促\n2023', '饰品双月\n2022'],
+      datasets: [{
+        label: '目标达成率 (%)',
+        data: [111, 103, 100, 103, 125],
+        backgroundColor: [
+          'rgba(184,147,90,0.85)',
+          'rgba(139,74,42,0.75)',
+          'rgba(139,74,42,0.6)',
+          'rgba(139,74,42,0.5)',
+          'rgba(139,74,42,0.4)',
+        ],
+        borderColor: c.gold,
+        borderWidth: 1,
+        borderRadius: 2,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: c.paper,
+          titleColor: c.ink, bodyColor: c.inkFaint,
+          borderColor: c.line, borderWidth: 1,
+          callbacks: { label: ctx => ` ${ctx.raw}% 达成` }
+        }
+      },
+      scales: {
+        x: { ticks: { color: c.inkFaint, font: { family: 'DM Mono', size: 10 } }, grid: { color: c.line } },
+        y: {
+          ticks: { color: c.inkFaint, font: { family: 'DM Mono', size: 10 }, callback: v => v + '%' },
+          grid: { color: c.line }, min: 90, max: 130,
+        }
+      }
+    }
+  });
+
+  // ── Chart 2: Radar ──
+  const ctx2 = document.getElementById('chartRadar').getContext('2d');
+  chartRadar = new Chart(ctx2, {
+    type: 'radar',
+    data: {
+      labels: ['运营策略', '数据分析', '项目管理', '跨团队协作', '内容生态', '商家运营'],
+      datasets: [{
+        label: '能力评估',
+        data: [95, 85, 88, 90, 82, 92],
+        backgroundColor: 'rgba(139,74,42,0.15)',
+        borderColor: c.accent,
+        pointBackgroundColor: c.accent,
+        pointBorderColor: c.paper,
+        pointBorderWidth: 2,
+        pointRadius: 4,
+        borderWidth: 2,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        r: {
+          min: 60, max: 100,
+          ticks: { display: false, stepSize: 10 },
+          grid: { color: c.line },
+          pointLabels: { color: c.inkFaint, font: { family: 'Noto Serif SC', size: 11 } },
+          angleLines: { color: c.line },
+        }
+      }
+    }
+  });
+}
+
+function updateCharts() {
+  if (chartGMV) chartGMV.destroy();
+  if (chartRadar) chartRadar.destroy();
+  buildCharts();
+}
+
+// Build after fonts load
+document.fonts.ready.then(buildCharts);
+</script>
+</body>
+</html>
